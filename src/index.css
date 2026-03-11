@@ -1,0 +1,83 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    @apply border-white/10;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  body {
+    @apply bg-midnight font-body text-slate-100 antialiased;
+    background-image:
+      radial-gradient(circle at 10% 10%, rgba(249, 115, 22, 0.15), transparent 35%),
+      radial-gradient(circle at 90% 15%, rgba(20, 184, 166, 0.18), transparent 40%),
+      radial-gradient(circle at 50% 90%, rgba(94, 234, 212, 0.12), transparent 45%);
+  }
+
+  a {
+    @apply transition-colors;
+  }
+}
+
+@layer components {
+  .section-shell {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-space {
+    @apply py-16 sm:py-20 lg:py-24;
+  }
+
+  .glass-panel {
+    @apply rounded-3xl border border-white/10 bg-white/5 p-6 shadow-card backdrop-blur-glass;
+    transition: transform 0.45s ease, box-shadow 0.45s ease, border-color 0.45s ease;
+    will-change: transform;
+    position: relative;
+    overflow: hidden;
+  }
+}
+
+.glass-panel::after {
+  content: '';
+  position: absolute;
+  inset: -40% -10% auto -60%;
+  height: 220%;
+  background: linear-gradient(120deg, transparent 35%, rgba(255, 255, 255, 0.16), transparent 65%);
+  transform: translateX(-60%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.glass-panel:hover::after {
+  opacity: 1;
+  animation: sheen 1.2s ease;
+}
+
+@keyframes sheen {
+  0% {
+    transform: translateX(-60%);
+  }
+  100% {
+    transform: translateX(40%);
+  }
+}
+
+.parallax-grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+  background-size: 38px 38px;
+  mask-image: radial-gradient(circle at 50% 20%, rgba(0, 0, 0, 0.6), transparent 72%);
+  opacity: 0.35;
+}

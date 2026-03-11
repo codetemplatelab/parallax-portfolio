@@ -1,0 +1,43 @@
+﻿.parallax-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(0px);
+  opacity: 0.55;
+  animation: float 18s ease-in-out infinite;
+}
+
+.parallax-orb--one {
+  width: 420px;
+  height: 420px;
+  top: -160px;
+  left: -140px;
+  background: radial-gradient(circle, rgba(249, 115, 22, 0.45), rgba(249, 115, 22, 0));
+}
+
+.parallax-orb--two {
+  width: 520px;
+  height: 520px;
+  bottom: -240px;
+  right: -200px;
+  background: radial-gradient(circle, rgba(20, 184, 166, 0.4), rgba(20, 184, 166, 0));
+  animation-delay: -6s;
+}
+
+.parallax-orb--three {
+  width: 360px;
+  height: 360px;
+  top: 28%;
+  right: 14%;
+  background: radial-gradient(circle, rgba(251, 191, 36, 0.35), rgba(251, 191, 36, 0));
+  animation-delay: -12s;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -28px, 0);
+  }
+}
